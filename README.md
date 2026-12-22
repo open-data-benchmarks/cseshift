@@ -12,7 +12,7 @@
 
 <!-- mcp-name: io.github.open-data-benchmarks/cseshift -->
 
-> **100% Free & Offline (`MIT`, zero API keys required)**. Optional managed pay-as-you-go web search backend: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD** (`$0.69/1K` vs legacy Google CSE `$5.00/1K` = **86.2% cheaper**, `$0/mo` subscription, non-expiring balance, per-key spend caps, 138 platforms / 1,142 capabilities + 17 web search tools) — **[Get API Key](https://everyinfra.com/app?ref=d2-mag-cseshift-b2)** · **[Docs](https://everyinfra.com/en/docs?ref=d2-mag-cseshift-b2)**.
+> **100% Free & Offline (`MIT`, zero API keys required)**. Optional managed pay-as-you-go web search backend: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD** (`$0.69/1K` vs legacy Google CSE `$5.00/1K` = **86.2% cheaper**, `$0/mo` subscription, non-expiring balance, per-key spend caps, 138 platforms / 1,142 capabilities + 17 web search tools) — **[Get API Key](https://everyinfra.com/app?ref=d2-mag-cseshift-b2)** · **[Docs](https://everyinfra.com/app?ref=d2-mag-cseshift-b2)**.
 
 ## Why Now?
 Google Custom Search JSON API (`customsearch.googleapis.com/customsearch/v1`) permanently shuts down on **`2027-01-01`**. `cseshift` scans your repository offline in milliseconds, finds every deprecated endpoint/SDK/env var, converts legacy CSE URLs (`cx`, `siteSearch`, `start`, `dateRestrict`, `gl`) into open REST/MCP code, and computes monthly USD savings.
