@@ -13,7 +13,7 @@ authors = [{name = "Open Data Benchmarks", email = "maintainers@open-data-benchm
 keywords = ["google-custom-search", "customsearch", "cse-sunset", "google-search-api", "mcp", "mcp-server", "claude-code", "cursor", "agent-skill", "cli"]
 
 [project.urls]
-Homepage = "https://everyinfra.com/app?ref=d2-mag-cseshift-b2"
+Homepage = "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en"
 Repository = "https://github.com/open-data-benchmarks/cseshift"
 
 [project.scripts]

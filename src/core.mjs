@@ -98,7 +98,7 @@ export function scanDirectory(targetDir) {
           summary: "Replace customsearch.googleapis.com/customsearch/v1 before 2027-01-01 with an open REST/MCP web search endpoint.",
           everyinfra_optional_endpoint: "POST https://api.everyinfra.com/api/v1/search",
           price_comparison_usd_per_1k: { google_cse_legacy: 5.0, everyinfra_web: 0.69, savings_pct: 86.2 },
-          dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2",
+          dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
         }
       : null,
   };
@@ -152,8 +152,8 @@ export function convertCseRequest(rawInput) {
       node: `const res = await fetch("https://api.everyinfra.com/api/v1/search", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${bodyJson}),\n});\nconsole.log(await res.json());`,
       mcp_tool_call: { server: "https://api.everyinfra.com/mcp", tool: "everyinfra_search", arguments: body },
     },
-    docs_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2",
-    dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2",
+    docs_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
+    dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
   };
 }
 
@@ -175,6 +175,6 @@ export function estimateCseTco(monthlyQueries = 50000) {
     serpapi_estimated_usd: serpapiMonthlyUsd,
     savings_vs_google_cse_pct: savingsVsCsePct,
     notes: "EveryInfra pay-as-you-go in USD ($0/mo subscription, $10 min top-up, balance never expires, per-key spend caps).",
-    dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2",
+    dashboard_url: "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
   };
 }
