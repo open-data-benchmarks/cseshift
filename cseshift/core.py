@@ -78,7 +78,7 @@ def scan_directory(target: str) -> dict:
             "summary": "Replace customsearch.googleapis.com/customsearch/v1 before 2027-01-01 with an open REST/MCP web search endpoint.",
             "everyinfra_optional_endpoint": "POST https://api.everyinfra.com/api/v1/search",
             "price_comparison_usd_per_1k": {"google_cse_legacy": 5.0, "everyinfra_web": 0.69, "savings_pct": 86.2},
-            "dashboard_url": "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
+            "dashboard_url": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
         } if findings else None,
     }
 
@@ -133,8 +133,8 @@ def convert_cse_request(raw_input: str) -> dict:
             "node": f'const res = await fetch("https://api.everyinfra.com/api/v1/search", {{\n  method: "POST",\n  headers: {{ Authorization: `Bearer ${{process.env.EVERYINFRA_API_KEY}}`, "Content-Type": "application/json" }},\n  body: JSON.stringify({body_json}),\n}});\nconsole.log(await res.json());',
             "mcp_tool_call": {"server": "https://api.everyinfra.com/mcp", "tool": "everyinfra_search", "arguments": body},
         },
-        "docs_url": "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
-        "dashboard_url": "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
+        "docs_url": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
+        "dashboard_url": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
     }
 
 
@@ -156,5 +156,5 @@ def estimate_cse_tco(monthly_queries: int = 50000) -> dict:
         "serpapi_estimated_usd": serpapi_usd,
         "savings_vs_google_cse_pct": savings,
         "notes": "EveryInfra pay-as-you-go in USD ($0/mo subscription, $10 min top-up, balance never expires, per-key spend caps).",
-        "dashboard_url": "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
+        "dashboard_url": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
     }

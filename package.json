@@ -10,7 +10,7 @@
     "type": "git",
     "url": "https://github.com/open-data-benchmarks/cseshift"
   },
-  "homepage": "https://everyinfra.com/app?ref=d2-mag-cseshift-b2&ui_locales=en",
+  "homepage": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
   "bin": {
     "cseshift": "./bin/cli.mjs"
   },
