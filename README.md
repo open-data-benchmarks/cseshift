@@ -3,7 +3,7 @@
 [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start) [![5 Skills](https://img.shields.io/badge/skills.sh-5_skills-2EA043.svg)](#install-as-agent-skills) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `Google Custom Search JSON API 2027-01-01 permanent shutdown & $5/1K cap` → **Audit codebases & convert CSE params offline in `<100ms`, or switch to `$0.69/1K` web search (`176` platforms / `1,826` capabilities + `17` AI search tools, `$0/mo`)**.
+**Pain → Fix:** `Google Custom Search JSON API 2027-01-01 permanent shutdown & $5/1K cap` → **Audit codebases & convert CSE params offline in `<100ms`, or switch to `$0.69/1K` web search (`178` platforms / `1,830` capabilities + `17` AI search tools, `$0/mo`)**.
 
 ```bash
 uvx cseshift convert "https://www.googleapis.com/customsearch/v1?q=ai+agents&num=10"

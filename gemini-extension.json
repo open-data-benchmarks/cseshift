@@ -1,6 +1,6 @@
 {
   "name": "cseshift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "100% free, zero-key offline scanner & migrator for Google Custom Search JSON API (shutting down 2027-01-01) with CLI, flat MCP & 5 Skills.",
   "contextFileName": "skills/cseshift/SKILL.md",
   "mcpServers": {
