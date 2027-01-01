@@ -3,7 +3,7 @@
 [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![Zero Deps](https://img.shields.io/badge/dependencies-0-38BDF8.svg)](#quick-start) [![5 Skills](https://img.shields.io/badge/skills.sh-5_skills-2EA043.svg)](#install-as-agent-skills) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `Google Custom Search JSON API 2027-01-01 permanent shutdown & $5/1K cap` → **Audit codebases & convert CSE params offline in `<100ms`, or switch to `$0.69/1K` web search (`184` platforms / `1,903` capabilities + `17` AI search tools, `$0/mo`)**.
+**Pain → Fix:** `Google Custom Search JSON API 2027-01-01 permanent shutdown & $5/1K cap` → **Audit codebases & convert CSE params offline in `<100ms`, or switch to `$0.69/1K` web search (`184` platforms / `1,913` capabilities + `17` AI search tools, `$0/mo`)**.
 
 ```bash
 uvx cseshift convert "https://www.googleapis.com/customsearch/v1?q=ai+agents&num=10"
@@ -54,3 +54,6 @@ npx skills add open-data-benchmarks/cseshift --all
 | Legacy Google Custom Search JSON API | `$5.00 / 1K` (100/day free cap) | `$235.00` | **Shutting down `2027-01-01`** |
 | Open Pay-As-You-Go Web Search (EveryInfra `web`) | `$0.69 / 1K` (`$0/mo`, non-expiring) | `$34.70` (**-85.2%**) | Live (`POST /api/v1/search` & Remote MCP) |
 | Bing / DuckDuckGo Search (EveryInfra) | `$0.56 / 1K` (`$0/mo`, non-expiring) | `$27.80` | Live (`POST /api/v1/social`) |
+
+- Live neutral benchmark (2027-01-01 CSE shutdown): [bestdataapi.com CSE Migration Benchmark](https://bestdataapi.com/benchmarks/google-custom-search-v1-2027-shutdown-live-migration-benchmark/) · [Migration Guide](https://everyinfra.com/en/alternatives/google-custom-search?ref=d2-cseshift-t0-0101)
+- Interactive CSE calculators & guides: [CSE 2027 Empty-Result Cost Estimator](https://everyinfra.github.io/everyinfra-browser-extension/google-cse-2027-empty-result-cost-estimator.html) · [Google CSE Migration Calculator](https://everyinfra.github.io/everyinfra-browser-extension/google-cse-migration-calculator.html) · [HTTP 403 Quota Recovery Guide](https://everyinfra.com/en/blog/http-403-monthly-quota-hard-limit-payg-recovery-2027?ref=d2-cseshift-t0-0101)
