@@ -39,7 +39,16 @@ npx -y cseshift convert 'https://customsearch.googleapis.com/customsearch/v1?q=m
 # 3. Compare monthly USD TCO (50,000 queries/mo)
 npx -y cseshift tco 50000
 
-# 4. Install all 5 Agent Skills into Claude Code / Cursor / Codex / Cline
+# 4. Zero-code-change /customsearch/v1 local shim (for GOOGLE_CSE_BASE_URL)
+# Offline CI smoke test (zero keys):
+uvx cseshift serve --port 8787 --mock
+# Live pay-as-you-go search ($0.69/1K, empty & failed calls not charged):
+export EVERYINFRA_API_KEY="ei_live_paste_key"
+uvx cseshift serve --host 127.0.0.1 --port 8787 &
+export GOOGLE_CSE_BASE_URL="http://127.0.0.1:8787"
+# Any legacy GET /customsearch/v1?q=... client now works unchanged (customizable via --upstream)
+
+# 5. Install all 5 Agent Skills into Claude Code / Cursor / Codex / Cline
 npx skills add open-data-benchmarks/cseshift --all
 ```
 

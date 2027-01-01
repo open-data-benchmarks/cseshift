@@ -27,6 +27,12 @@ export const CSE_PATTERNS = [
     hint: "Deprecated Google CSE environment variable. Replace with a single Bearer API key and optional site restriction param.",
   },
   {
+    kind: "cse_base_url_env",
+    severity: "info",
+    regex: /\b(?:GOOGLE_CSE_BASE_URL|CUSTOM_SEARCH_BASE_URL)\b/,
+    hint: "Google CSE base URL override detected. Point it to http://127.0.0.1:8787 while running 'cseshift serve' for zero-code-change migration.",
+  },
+  {
     kind: "cse_legacy_param",
     severity: "medium",
     regex: /[?&](?:cx|siteSearch|dateRestrict|lr|cr)=/i,
@@ -150,6 +156,7 @@ export function convertCseRequest(rawInput) {
       curl: `curl -X POST "https://api.everyinfra.com/api/v1/search" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${bodyJson}'`,
       python: `import os, requests\nresp = requests.post(\n    "https://api.everyinfra.com/api/v1/search",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(body, null, 2)},\n    timeout=30,\n)\nprint(resp.json())`,
       node: `const res = await fetch("https://api.everyinfra.com/api/v1/search", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${bodyJson}),\n});\nconsole.log(await res.json());`,
+      base_url_shim: 'export EVERYINFRA_API_KEY="ei_live_..."\nnpx -y cseshift serve --host 127.0.0.1 --port 8787 &\nexport GOOGLE_CSE_BASE_URL="http://127.0.0.1:8787"',
       mcp_tool_call: { server: "https://api.everyinfra.com/mcp", tool: "everyinfra_search", arguments: body },
     },
     docs_url: "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",

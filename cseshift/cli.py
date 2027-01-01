@@ -1,9 +1,12 @@
 """CLI & stdio MCP entry point for cseshift."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
+from . import __version__
 from .core import convert_cse_request, estimate_cse_tco, scan_directory
+from .shim import DEFAULT_UPSTREAM_URL, create_shim_server
 
 TOOLS = [
     {
@@ -42,7 +45,15 @@ TOOLS = [
 def handle_rpc(msg: dict) -> dict:
     mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": mid, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "cseshift", "version": "0.1.0"}}}
+        return {
+            "jsonrpc": "2.0",
+            "id": mid,
+            "result": {
+                "protocolVersion": "2025-11-25",
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "cseshift", "version": __version__},
+            },
+        }
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": mid, "result": {"tools": TOOLS}}
     if method == "tools/call":
@@ -71,12 +82,52 @@ def run_mcp() -> None:
         sys.stdout.flush()
 
 
+def run_serve(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="cseshift serve", description="Start local Google CSE /customsearch/v1 compatibility shim")
+    ap.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    ap.add_argument("--port", type=int, default=8787, help="Bind port (default: 8787)")
+    ap.add_argument("--upstream", default=None, help=f"Upstream search REST URL (default: $CSESHIFT_UPSTREAM_URL or {DEFAULT_UPSTREAM_URL})")
+    ap.add_argument("--api-key-env", default="EVERYINFRA_API_KEY", help="Env var holding Bearer API key (default: EVERYINFRA_API_KEY)")
+    ap.add_argument("--mock", action="store_true", help="Serve deterministic offline mock CSE results (zero API calls)")
+    ap.add_argument("--timeout", type=float, default=25.0, help="Upstream request timeout in seconds")
+    ns = ap.parse_args(argv)
+
+    srv = create_shim_server(
+        host=ns.host,
+        port=ns.port,
+        upstream_url=ns.upstream,
+        api_key_env=ns.api_key_env,
+        mock=ns.mock,
+        timeout=ns.timeout,
+    )
+    bound_host, bound_port = srv.server_address[:2]
+    mode = "mock" if ns.mock else "live"
+    print(
+        f"cseshift v{__version__} /customsearch/v1 shim listening on http://{bound_host}:{bound_port} (mode={mode})\n"
+        f"Set: export GOOGLE_CSE_BASE_URL=http://{bound_host}:{bound_port}",
+        file=sys.stderr,
+        flush=True,
+    )
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
 def main() -> int:
     argv = sys.argv[1:]
     cmd = argv[0] if argv else "--help"
+    if cmd in ("--version", "-V"):
+        print(f"cseshift {__version__}")
+        return 0
     if cmd == "mcp":
         run_mcp()
         return 0
+    if cmd == "serve":
+        return run_serve(argv[1:])
     if cmd == "scan":
         target = argv[1] if len(argv) > 1 and not argv[1].startswith("-") else "."
         res = scan_directory(target)
@@ -93,7 +144,16 @@ def main() -> int:
         q = int(argv[1]) if len(argv) > 1 else 50000
         print(json.dumps(estimate_cse_tco(q), indent=2))
         return 0
-    print("Usage: cseshift <scan|convert|tco|mcp>")
+    print(
+        f"cseshift v{__version__} — Google Custom Search JSON API (2027-01-01 sunset) scanner, migrator & local /customsearch/v1 shim\n\n"
+        "Usage:\n"
+        "  cseshift scan [dir] [--fail-on-hits]               Scan codebase for deprecated Google CSE calls\n"
+        "  cseshift convert '<url-or-json>'                   Convert CSE URL to open REST/MCP/shim snippets\n"
+        "  cseshift serve [--host 127.0.0.1] [--port 8787]    Run local /customsearch/v1 GOOGLE_CSE_BASE_URL shim\n"
+        "                 [--upstream URL] [--mock]\n"
+        "  cseshift tco [monthly_queries]                     Compare monthly USD cost ($5/1K vs $0.69/1K)\n"
+        "  cseshift mcp                                       Start flat-schema stdio MCP server"
+    )
     return 0
 
 

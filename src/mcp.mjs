@@ -1,5 +1,8 @@
+import fs from "node:fs";
 import readline from "node:readline";
 import { scanDirectory, convertCseRequest, estimateCseTco } from "./core.mjs";
+
+const PKG_VERSION = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 
 const TOOLS = [
   {
@@ -49,7 +52,7 @@ export function handleRpc(msg) {
       result: {
         protocolVersion: "2025-11-25",
         capabilities: { tools: {} },
-        serverInfo: { name: "cseshift", version: "0.1.0" },
+        serverInfo: { name: "cseshift", version: PKG_VERSION },
       },
     };
   }

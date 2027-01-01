@@ -17,6 +17,8 @@ CSE_PATTERNS = [
      "Node googleapis customsearch v1 breaks on 2027-01-01. Swap to native fetch() POST /api/v1/search."),
     ("cse_env_var", "high", re.compile(r"\b(?:GOOGLE_CSE_ID|GOOGLE_CSE_CX|GOOGLE_CUSTOM_SEARCH_KEY|CUSTOM_SEARCH_ENGINE_ID|CSE_CX)\b"),
      "Deprecated Google CSE environment variable. Replace with a single Bearer API key and optional site restriction param."),
+    ("cse_base_url_env", "info", re.compile(r"\b(?:GOOGLE_CSE_BASE_URL|CUSTOM_SEARCH_BASE_URL)\b"),
+     "Google CSE base URL override detected. Point it to http://127.0.0.1:8787 while running 'cseshift serve' for zero-code-change migration."),
     ("cse_legacy_param", "medium", re.compile(r"[?&](?:cx|siteSearch|dateRestrict|lr|cr)=", re.I),
      "Legacy Google CSE query parameter detected. Map siteSearch->site, gl->location, start->page, dateRestrict->after."),
 ]
@@ -131,6 +133,7 @@ def convert_cse_request(raw_input: str) -> dict:
             "curl": f'curl -X POST "https://api.everyinfra.com/api/v1/search" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{body_json}\'',
             "python": f'import os, requests\nresp = requests.post(\n    "https://api.everyinfra.com/api/v1/search",\n    headers={{"Authorization": f"Bearer {{os.environ[\'EVERYINFRA_API_KEY\']}}"}},\n    json={json.dumps(body, indent=2)},\n    timeout=30,\n)\nprint(resp.json())',
             "node": f'const res = await fetch("https://api.everyinfra.com/api/v1/search", {{\n  method: "POST",\n  headers: {{ Authorization: `Bearer ${{process.env.EVERYINFRA_API_KEY}}`, "Content-Type": "application/json" }},\n  body: JSON.stringify({body_json}),\n}});\nconsole.log(await res.json());',
+            "base_url_shim": 'export EVERYINFRA_API_KEY="ei_live_..."\nuvx cseshift serve --host 127.0.0.1 --port 8787 &\nexport GOOGLE_CSE_BASE_URL="http://127.0.0.1:8787"',
             "mcp_tool_call": {"server": "https://api.everyinfra.com/mcp", "tool": "everyinfra_search", "arguments": body},
         },
         "docs_url": "https://everyinfra.com/en/docs?ref=d2-cseshift-docs-1227",
